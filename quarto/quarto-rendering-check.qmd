@@ -15,7 +15,7 @@ This note checks Quarto support ([suzuri#201](https://github.com/harrywang/suzur
 
 ## Live preview {#sec-intro}
 
-- [ ] The heading above shows its `{#sec-intro}` attribute as source. That is a known limit: live preview does not render Quarto attributes yet.
+- [ ] The heading above reads just "Live preview": its `{#sec-intro}` attribute is hidden. Click at the end of the heading and the attribute appears; move away and it hides again.
 - [ ] The file opens with live preview: **bold**, *italic*, `code`, and the heading above render, not their markers.
 - [ ] The front matter shows as a Properties card.
 - [ ] Inline math renders: $E = mc^2$. Display math too:
@@ -37,6 +37,50 @@ $$
 | She   | 0.67  |
 
 : Grinding ratios {#tbl-ratios}
+
+- [ ] The caption above reads ": Grinding ratios" with its `{#tbl-ratios}` hidden, and [this span]{.smallcaps} hides its `{.smallcaps}`. Braces that are not attributes stay: $\frac{a}{b}$, {like this}.
+
+## Callouts
+
+Each `:::` callout below renders as a card, like an Obsidian `> [!note]` callout, with Quarto's title and colors. Click into one to see its source.
+
+::: {.callout-note title="A titled note"}
+- [ ] A blue note card titled "A titled note". The `:::` fences do not show.
+:::
+
+::: {.callout-tip}
+## Title from a heading
+
+- [ ] A tip card titled "Title from a heading", and that heading does not repeat inside the card.
+:::
+
+::: {.callout-important}
+- [ ] A red card titled "Important", the type's own name, since it has no title.
+:::
+
+::: {.callout-caution collapse="true"}
+- [ ] An orange card titled "Caution" that starts folded. Clicking its title unfolds it to show this line.
+:::
+
+::: {.callout-warning}
+- [ ] A warning card holding a table, drawn inside the card:
+
+| Stone | Grit |
+|-------|------|
+| Duan  | Fine |
+:::
+
+- [ ] These stay as written, since they are not callouts: the fences in the code block below, and the `::: {.column-margin}` fence after it, which keeps its attribute visible so it does not read as a closing `:::`.
+
+```markdown
+::: {.callout-note}
+Inside a code block.
+:::
+```
+
+::: {.column-margin}
+A margin note in Quarto's output.
+:::
 
 ## Live PDF preview
 
