@@ -1,0 +1,52 @@
+---
+title: "Quarto Rendering Check"
+author: "Suzuri testbed"
+bibliography: references.bib
+number-sections: true
+format:
+  typst:
+    # Pandoc writes task-list boxes as ☐ and ☒, which the default font
+    # lacks; Typst would fall back to macOS's LastResort "?" glyph.
+    include-in-header:
+      text: '#show regex("[☐☒]"): set text(font: "DejaVu Sans Mono")'
+---
+
+This note checks Quarto support ([suzuri#201](https://github.com/harrywang/suzuri/issues/201)): live preview while writing, and the live PDF preview. It renders through the Typst that Quarto bundles and needs no TeX. A note with no `format:` renders through Typst too.
+
+## Live preview {#sec-intro}
+
+- [ ] The heading above shows its `{#sec-intro}` attribute as source. That is a known limit: live preview does not render Quarto attributes yet.
+- [ ] The file opens with live preview: **bold**, *italic*, `code`, and the heading above render, not their markers.
+- [ ] The front matter shows as a Properties card.
+- [ ] Inline math renders: $E = mc^2$. Display math too:
+
+$$
+\int_0^1 x^2 \, dx = \frac{1}{3}
+$$
+
+- [ ] The toolbar has the source-mode toggle (`</>`), and it flips this note to raw source and back.
+
+## Citations and cross-references
+
+- [ ] [@tanaka2019] and @mizuta1968 render as citation chips; hovering one shows the reference.
+- [ ] These cross-references stay plain text, with no chip and no red underline: @fig-stone, @tbl-ratios, [@sec-intro], and @Fig-stone at the start of a sentence.
+
+| Stone | Ratio |
+|-------|-------|
+| Duan  | 0.82  |
+| She   | 0.67  |
+
+: Grinding ratios {#tbl-ratios}
+
+## Live PDF preview
+
+- [ ] The toolbar's eye button reads **Open Live PDF Preview**. The project panel's right-click menu on this file offers it too.
+- [ ] With no `quarto` on your PATH, clicking it shows a toast offering to install the Quarto CLI (~225 MB on macOS). Nothing downloads until you click **Install**.
+- [ ] After installing, "Rendering with Quarto…" shows, then `quarto-rendering-check.pdf` opens in a split on the right. The PDF has the title, the table, the math, and a Bibliography section. In it, @tbl-ratios reads "Table 1" and [@sec-intro] points at Section 1. @fig-stone has no figure behind it, so it prints as `?@fig-stone`, which is Quarto's behaviour, not a Suzuri bug.
+- [ ] Edit this line and pause typing. "Rendering with Quarto…" appears again and the PDF updates in place.
+- [ ] Type, pause, and type again before the render finishes. The PDF ends up showing your last edit, not the one before it.
+
+## Other files
+
+- `quarto-latex-check.qmd` declares `format: pdf`, so it renders through LaTeX. With no system TeX, the offer names Suzuri's TeX Live as well.
+- `quarto-python-check.qmd` runs a Python chunk. Without Jupyter in the Python Quarto finds, the toast should say so, not show a page of progress output.

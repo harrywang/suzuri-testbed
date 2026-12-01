@@ -1,0 +1,15 @@
+---
+title: "Quarto LaTeX Check"
+format: pdf
+bibliography: references.bib
+---
+
+This document declares `format: pdf`, so Quarto renders it through LaTeX.
+
+- [ ] Open Live PDF Preview. With no TeX on your PATH and Suzuri's TeX Live not yet installed, the install offer names a LaTeX toolchain (TeX Live, ~67 MB), plus the Quarto CLI if that is missing too.
+- [ ] After installing, `quarto-latex-check.pdf` opens with LaTeX typesetting (Latin Modern, KOMA-Script layout) and a References section listing @chen2021.
+- [ ] A first render may pause while Quarto installs missing LaTeX packages into Suzuri's TeX Live. Later renders are quick.
+
+$$
+\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
+$$

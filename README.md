@@ -11,6 +11,7 @@ md/       markdown live preview (image-reload/ holds the image-caching check)
 code/     Python REPL and notebook execution
 latex/    LaTeX preview
 typst/    Typst preview
+quarto/   Quarto (.qmd) live preview and PDF preview
 pdf/      PDF viewer
 canvas/   JSON Canvas viewer
 graph/    local graph of linked notes
@@ -67,6 +68,16 @@ Two things about the source are load-bearing and easy to "fix" into breakage: th
 It also exercises on-demand package installation: the template pulls in `newtx`, `caption`, `courier`, and `tex-gyre`, among others, which a minimal TeX Live will not have until something fetches them.
 
 `latex/neurips/` is the other half of that pair. NeurIPS pins no engine, so it builds under pdfTeX, XeTeX, or LuaTeX alike — what it covers instead is a different package set (`lineno`, `environ`, `units`, `microtype`) and a visibly different page. Left in submission mode, `neurips-rendering-check.tex` anonymises the authors and prints line numbers down the left margin, so a preview that silently loses `lineno` is obvious at a glance rather than only in a log. Adding a `preprint` or `final` option to the `\usepackage` line switches both off, which is a quick way to check the template still responds to its options.
+
+## quarto/ — Quarto documents
+
+Quarto support ([suzuri#211](https://github.com/harrywang/suzuri/pull/211)) has two halves, and `quarto-rendering-check.qmd` walks both: writing a `.qmd` with live preview, and previewing it as a PDF that re-renders on save. Open it and tick through its checklist. It covers citation chips from `references.bib`, Quarto cross-references (`@fig-…`, `@tbl-…`, `[@sec-…]`, `@Fig-…`) staying plain rather than flagged as unknown citations, the toolbar's PDF preview button with the source-mode toggle kept, the offer to download Quarto when none is on your PATH, and the PDF following each save, including a save made mid-render.
+
+Its front matter is load-bearing. `number-sections: true` is what lets `[@sec-intro]` resolve; without it the Typst build fails with "cannot reference heading without numbering". The `include-in-header` rule sets ☐ and ☒ in DejaVu Sans Mono, because Quarto's default Typst font lacks them and every task-list box would otherwise print as macOS's LastResort "?" glyph. Do not add an unknown citation key to it either: through Typst, one missing key fails the whole render.
+
+`quarto-latex-check.qmd` declares `format: pdf`, so it takes Quarto's LaTeX route. On a machine with no TeX, the install offer should name TeX Live alongside Quarto, and the first render pauses while Quarto installs missing LaTeX packages into it. `quarto-python-check.qmd` runs a Python chunk: without Jupyter in the Python Quarto finds, the check is that the toast ends on "Jupyter is not available in this Python installation" instead of a page of progress output.
+
+To try a fresh install without touching your own setup, run the build isolated: `ZED_RELEASE_CHANNEL=nightly <zed-binary> --user-data-dir <scratch> <vault> <vault>/quarto/quarto-rendering-check.qmd`. The Quarto download then lands in `<scratch>/typeset_compilers/` and goes away with it.
 
 ## canvas/ — JSON Canvas viewer
 

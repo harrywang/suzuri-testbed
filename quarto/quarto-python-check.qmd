@@ -1,0 +1,13 @@
+---
+title: "Quarto Python Check"
+---
+
+This document has an executable Python chunk, so every preview render runs it.
+
+- [ ] If the Python that Quarto finds lacks Jupyter, the render fails with a toast ending in "Jupyter is not available in this Python installation. Install with python3 -m pip install jupyter", not a page of progress output.
+- [ ] With Jupyter available (for example `uv add jupyter` in the vault and `QUARTO_PYTHON` pointing at `.venv/bin/python`), the PDF shows the chunk's printed output below the code.
+
+```{python}
+#| label: squares
+print([n * n for n in range(5)])
+```
